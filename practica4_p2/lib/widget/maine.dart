@@ -1,6 +1,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:practica4_p2/paginas/datos.dart';
+import 'package:practica4_p2/paginas/home.dart';
+import 'package:practica4_p2/paginas/listas.dart';
 
 class Maine extends StatefulWidget{
   const Maine({super.key});
@@ -12,6 +15,18 @@ class Maine extends StatefulWidget{
 }
 
 class Base extends State<Maine> {
+int _index = 0;
+final List<Widget> _paginas=[ //Mandar a la pagina correspondiente
+  Home(),
+  Listas(),
+  Datos(),
+];
+void _clickIndex(int i){
+  setState(() {
+    _index = i;
+  });
+}
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -72,18 +87,31 @@ class Base extends State<Maine> {
           ListTile(
             leading: Icon(Icons.add_a_photo),
             title: Text('Home'),
+            onTap: (){
+              _clickIndex(0); //(0) es la posicion en la que se encuentra
+              Navigator.pop(context);
+            }, //detectar hacer click
           ),
           ListTile(
             leading: Icon(Icons.add_shopping_cart),
             title: Text('Lista'),
+            onTap: (){
+              _clickIndex(1);
+              Navigator.pop(context);
+            },
           ),
           ListTile(
             leading: Icon(Icons.airplanemode_active),
             title: Text('Datos'),
+            onTap: (){
+              _clickIndex(2);
+              Navigator.pop(context);
+            },
           ),
         ],
         ),
       ),
+      body: _paginas[_index],
     );
 
   }
